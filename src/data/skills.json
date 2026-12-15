@@ -1,0 +1,149 @@
+[
+  {
+    "id": "typescript",
+    "label": "TypeScript",
+    "weight": 0.9,
+    "summary": "Type-safe apps at scale",
+    "detail": "Strict mode, generics and discriminated unions to model complex UI state safely."
+  },
+  {
+    "id": "react",
+    "label": "React",
+    "weight": 0.87,
+    "summary": "Component architecture",
+    "detail": "Hooks, suspense, server components and performance profiling for large apps."
+  },
+  {
+    "id": "next-js",
+    "label": "Next.js",
+    "weight": 0.84,
+    "summary": "SSR, ISR & edge",
+    "detail": "Hybrid rendering, route handlers and image optimisation for SEO-critical products."
+  },
+  {
+    "id": "tailwind-css",
+    "label": "Tailwind CSS",
+    "weight": 0.81,
+    "summary": "Design systems",
+    "detail": "Token-driven theming and accessible component libraries."
+  },
+  {
+    "id": "framer-motion",
+    "label": "Framer Motion",
+    "weight": 0.78,
+    "summary": "Interaction design",
+    "detail": "Purposeful motion that respects reduced-motion preferences."
+  },
+  {
+    "id": "node-js",
+    "label": "Node.js",
+    "weight": 0.9,
+    "summary": "APIs & services",
+    "detail": "REST and GraphQL services with Fastify and Express, plus background workers."
+  },
+  {
+    "id": "python",
+    "label": "Python",
+    "weight": 0.87,
+    "summary": "Data & automation",
+    "detail": "FastAPI services, ETL scripts and ML model serving."
+  },
+  {
+    "id": "postgresql",
+    "label": "PostgreSQL",
+    "weight": 0.84,
+    "summary": "Relational modelling",
+    "detail": "Schema design, indexing and query tuning for read-heavy workloads."
+  },
+  {
+    "id": "redis",
+    "label": "Redis",
+    "weight": 0.81,
+    "summary": "Caching & queues",
+    "detail": "Rate limiting, pub/sub and job queues with BullMQ."
+  },
+  {
+    "id": "aws",
+    "label": "AWS",
+    "weight": 0.9,
+    "summary": "Lambda, S3, RDS",
+    "detail": "Serverless architectures and managed databases with cost monitoring."
+  },
+  {
+    "id": "docker",
+    "label": "Docker",
+    "weight": 0.87,
+    "summary": "Containerised dev & prod",
+    "detail": "Multi-stage builds and reproducible local environments."
+  },
+  {
+    "id": "github-actions",
+    "label": "GitHub Actions",
+    "weight": 0.84,
+    "summary": "CI/CD pipelines",
+    "detail": "Test, preview and deploy workflows with caching."
+  },
+  {
+    "id": "vercel",
+    "label": "Vercel",
+    "weight": 0.81,
+    "summary": "Frontend hosting",
+    "detail": "Preview deployments and edge middleware."
+  },
+  {
+    "id": "pandas",
+    "label": "Pandas",
+    "weight": 0.9,
+    "summary": "Data wrangling",
+    "detail": ""
+  },
+  {
+    "id": "scikit-learn",
+    "label": "scikit-learn",
+    "weight": 0.87,
+    "summary": "Classical ML",
+    "detail": ""
+  },
+  {
+    "id": "openai-api",
+    "label": "OpenAI API",
+    "weight": 0.84,
+    "summary": "LLM features",
+    "detail": "Retrieval-augmented generation and structured outputs in production."
+  },
+  {
+    "id": "git",
+    "label": "Git",
+    "weight": 0.9,
+    "summary": "",
+    "detail": ""
+  },
+  {
+    "id": "figma",
+    "label": "Figma",
+    "weight": 0.87,
+    "summary": "",
+    "detail": ""
+  },
+  {
+    "id": "playwright",
+    "label": "Playwright",
+    "weight": 0.84,
+    "summary": "End-to-end testing",
+    "detail": ""
+  },
+  {
+    "id": "vitest",
+    "label": "Vitest",
+    "weight": 0.81,
+    "summary": "Unit testing",
+    "detail": ""
+  },
+  {
+    "id": "linear",
+    "label": "Linear",
+    "weight": 0.78,
+    "summary": "",
+    "detail": ""
+  }
+]

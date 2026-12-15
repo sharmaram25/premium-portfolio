@@ -1,0 +1,130 @@
+[
+  {
+    "id": "pulseboard",
+    "title": "Pulseboard",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "WebSockets"
+    ],
+    "hostedUrl": "https://example.com",
+    "summary": "Real-time analytics dashboard that streams product metrics over WebSockets, with drill-down charts and shareable views.",
+    "shots": [],
+    "notes": "GitHub: https://github.com/your-username/pulseboard",
+    "deployable": true
+  },
+  {
+    "id": "inkwell",
+    "title": "Inkwell",
+    "tech": [
+      "Next.js",
+      "Yjs",
+      "Tailwind CSS"
+    ],
+    "hostedUrl": "https://example.com",
+    "summary": "Collaborative markdown editor with live cursors, comments and offline sync built on CRDTs.",
+    "shots": [],
+    "notes": "GitHub: https://github.com/your-username/inkwell",
+    "deployable": true
+  },
+  {
+    "id": "ledger-lite",
+    "title": "Ledger Lite",
+    "tech": [
+      "Python",
+      "FastAPI",
+      "scikit-learn",
+      "React"
+    ],
+    "hostedUrl": "https://example.com",
+    "summary": "Personal finance tracker that categorises bank exports automatically and forecasts monthly spending.",
+    "shots": [],
+    "notes": null,
+    "deployable": true
+  },
+  {
+    "id": "trailmap",
+    "title": "TrailMap",
+    "tech": [
+      "React Native",
+      "Mapbox",
+      "SQLite"
+    ],
+    "hostedUrl": null,
+    "summary": "Offline-first hiking app with vector maps, elevation profiles and GPX import/export.",
+    "shots": [],
+    "notes": "GitHub: https://github.com/your-username/trailmap",
+    "deployable": false
+  },
+  {
+    "id": "shiplog",
+    "title": "Shiplog",
+    "tech": [
+      "Node.js",
+      "GitHub API",
+      "OpenAI API"
+    ],
+    "hostedUrl": "https://example.com",
+    "summary": "Changelog generator that turns merged pull requests into polished release notes.",
+    "shots": [],
+    "notes": "GitHub: https://github.com/your-username/shiplog",
+    "deployable": true
+  },
+  {
+    "id": "palette-lab",
+    "title": "Palette Lab",
+    "tech": [
+      "TypeScript",
+      "Vite",
+      "CSS"
+    ],
+    "hostedUrl": "https://example.com",
+    "summary": "Accessible colour palette builder that checks WCAG contrast as you design.",
+    "shots": [],
+    "notes": null,
+    "deployable": true
+  },
+  {
+    "id": "queue-kit",
+    "title": "QueueKit",
+    "tech": [
+      "Node.js",
+      "Redis",
+      "BullMQ"
+    ],
+    "hostedUrl": null,
+    "summary": "Tiny job-queue library with retries, rate limits and a web dashboard.",
+    "shots": [],
+    "notes": "GitHub: https://github.com/your-username/queuekit",
+    "deployable": false
+  },
+  {
+    "id": "studio-site",
+    "title": "Studio Website",
+    "tech": [
+      "Next.js",
+      "Sanity",
+      "Framer Motion"
+    ],
+    "hostedUrl": "https://example.com",
+    "summary": "Marketing site for a design studio with CMS-driven case studies and 98+ Lighthouse scores.",
+    "shots": [],
+    "notes": null,
+    "deployable": true
+  },
+  {
+    "id": "chess-clock",
+    "title": "Chess Clock",
+    "tech": [
+      "JavaScript",
+      "PWA"
+    ],
+    "hostedUrl": null,
+    "summary": "Minimal PWA chess clock with custom time controls and haptic feedback.",
+    "shots": [],
+    "notes": null,
+    "deployable": false
+  }
+]

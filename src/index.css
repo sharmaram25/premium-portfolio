@@ -3,54 +3,149 @@
 @tailwind utilities;
 
 :root {
-  --bg: 255 255 255;
+  color-scheme: dark;
+  /* Theme channels (overridden at runtime from profile.theme) */
+  --color-primary: 10 108 255;
+  --color-primary-text: 106 168 255;
+  --color-accent: 201 162 77;
+  /* Height of the fixed navbar + breathing room, used for anchor offsets */
+  --nav-offset: 88px;
 }
 
-html, body, #root {
-  height: 100%;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-offset);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  @apply bg-white text-neutral font-inter dark:bg-navy; 
-  background-image: radial-gradient(700px 240px at 12% 12%, rgba(0,123,255,0.10), transparent),
-    radial-gradient(700px 240px at 88% 18%, rgba(0,123,255,0.08), transparent),
-    radial-gradient(700px 240px at 26% 88%, rgba(0,123,255,0.09), transparent);
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #000000;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
-@layer components {
-  .glass {
-    @apply bg-white/20 backdrop-blur-md border border-white/30 shadow-lg rounded-xl dark:bg-white/10 dark:border-white/10;
-  }
-  .btn {
-    @apply px-6 py-3 rounded-lg font-medium text-white bg-accent hover:bg-accent/80 transition;
-  }
-  .btn-neutral {
-    @apply px-6 py-3 rounded-lg font-medium text-white bg-neutral hover:bg-neutral/80 transition;
-  }
-  .section {
-    @apply max-w-6xl mx-auto px-6 md:px-8;
-  }
-  .h1 {
-    @apply text-3xl md:text-5xl font-extrabold tracking-tight text-neutral/90;
-  }
-  .h2 {
-    @apply text-2xl md:text-3xl font-semibold text-neutral/90;
-  }
-  .muted {
-    @apply text-neutral/80;
-  }
-  .chip {
-    @apply glass px-3 py-1 rounded-lg text-xs text-neutral/90 dark:text-white;
-  }
+::selection {
+  background: rgb(var(--color-primary) / 0.45);
+  color: #fff;
 }
 
-html { scroll-behavior: smooth; }
-.dot-grid::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle at 1px 1px, rgba(90,108,125,0.25) 1px, transparent 0);
-  background-size: 16px 16px;
+/* Visible keyboard focus everywhere, invisible for mouse/touch */
+:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+  border-radius: 9999px;
+}
+a:focus-visible,
+button:focus-visible {
+  border-radius: inherit;
+}
+
+
+.gradient-text {
+  /* Uses the readable primary tint so the blue end of the gradient keeps contrast on black */
+  background: linear-gradient(135deg, rgb(var(--color-primary-text)) 0%, rgb(var(--color-accent)) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-depth {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.card-layer {
+  transform: translateZ(30px);
+}
+
+/* Soft glow blob drawn with a radial gradient instead of `filter: blur()`.
+   Visually equivalent for flat color blobs, but costs nothing to composite
+   when the element is moved by parallax. */
+.glow {
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, var(--glow-color, rgb(var(--color-primary) / 0.18)), transparent);
   pointer-events: none;
-  opacity: 0.4;
+}
+
+/* ---------- Hero background (GPU-friendly) ---------- */
+/* The sunset stripes are painted on a layer 1/4 the size and scaled up 4x.
+   Because the layer is heavily blurred anyway the result looks identical,
+   but each repaint touches 16x fewer pixels. */
+.hero-sunset {
+  position: absolute;
+  left: -12.5%;
+  top: -12.5%;
+  width: 31.25%; /* (100% + 2 * 12.5%) / 4 */
+  height: 31.25%;
+  transform: scale(4);
+  transform-origin: 0 0;
+  background: repeating-linear-gradient(100deg, #ff6b6b 10%, #feca57 15%, #ff9ff3 20%, #ff6b6b 25%, #feca57 30%);
+  background-size: 720% 240%;
+  background-position: 11.3% 50%;
+  filter: blur(20px);
+  animation: hero-sunset 20s linear infinite;
+}
+
+.hero-bands {
+  position: absolute;
+  inset: -10px;
+  background:
+    repeating-linear-gradient(100deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 107, 107, 0.1) 7%, transparent 10%, transparent 12%, rgba(255, 107, 107, 0.1) 16%),
+    repeating-linear-gradient(100deg, #ff6b6b 10%, #feca57 15%, #ff9ff3 20%, #ff6b6b 25%, #feca57 30%);
+  background-size: 200%, 100%;
+  background-position: 50% 50%, 50% 50%;
+  mix-blend-mode: difference;
+  animation: hero-bands 15s linear infinite;
+}
+
+/* Pause the hero's continuous animation when it is not on screen */
+.hero-paused .hero-sunset,
+.hero-paused .hero-bands {
+  animation-play-state: paused;
+}
+
+@keyframes hero-sunset {
+  0%, 100% { background-position: 11.3% 50%; }
+  50% { background-position: 88.7% 50%; }
+}
+
+@keyframes hero-bands {
+  0%, 100% { background-position: 50% 50%, 50% 50%; }
+  50% { background-position: 100% 50%, 150% 50%; }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.5); opacity: 0.8; }
+}
+
+@keyframes blob-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(1.1); opacity: 0.6; }
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+
+.animate-dot-pulse { animation: dot-pulse 2s ease-in-out infinite; }
+.animate-blob-breathe { animation: blob-breathe 5s ease-in-out infinite; }
+.animate-scroll-cue { animation: scroll-cue 1.8s ease-out infinite; }
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

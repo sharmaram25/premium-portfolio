@@ -1,21 +1,46 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Streamfolio – A minimalist, glassmorphic, streaming-inspired portfolio." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-    <title>Streamfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Title/description are filled in from src/content/profile.ts at build time -->
+    <title>%SITE_TITLE%</title>
+    <meta
+      name="description"
+      content="%SITE_DESCRIPTION%"
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="%SITE_TITLE%" />
+    <meta
+      property="og:description"
+      content="%SITE_DESCRIPTION%"
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2.5' fill='%23fde68a'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2.5' fill='%23bae6fd'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2.5' fill='%23a7f3d0'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2.5' fill='%23c7d2fe'/%3E%3C/svg%3E"
+    />
+
+    <!-- Font loaded here (not via CSS @import) so it is fetched in parallel with the JS bundle -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    />
   </head>
-  <body class="antialiased">
+  <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <noscript>
+      <p style="padding:2rem;font-family:system-ui;color:#fff;background:#000">
+        %NOSCRIPT%
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
-  <style>
-    html { scroll-behavior: smooth; }
-  </style>
-  
 </html>
